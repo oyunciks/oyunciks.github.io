@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oyunbaz - Ücretsiz Tarayıcı Oyunları</title>
+<meta name="description" content="Oyunbaz'da ücretsiz oyunları hemen oyna. İndirmek yok, üye olmak yok. Pikap ve motor yarışları, macera oyunları ve daha fazlası.">
+<meta property="og:title" content="Oyunbaz - Ücretsiz Tarayıcı Oyunları">
+<meta property="og:description" content="İndirmeden, üye olmadan, tarayıcında hemen oyna.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://oyunbaz-stack.github.io/kizil-kanyon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{
+  --sky:#4fc3f7; --sky-soft:#bdeaff; --sky-pale:#effaff;
+  --ink:#1f2a5a; --sun:#ffd23f; --coral:#ff6b6b; --teal:#27c4b0; --violet:#7b5cff; --lime:#8bdc3f;
+  --card:#ffffff;
+  --display:'Fredoka','Baloo 2','Trebuchet MS',system-ui,sans-serif;
+  --body:'Nunito','Trebuchet MS',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);font-family:var(--body);font-weight:700;font-size:17px;line-height:1.4;
+  background:linear-gradient(to bottom,var(--sky) 0,var(--sky-soft) 520px,var(--sky-pale) 100%) fixed;
+  background-color:var(--sky-pale);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1120px;margin:0 auto;padding-block:20px 40px}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--violet);outline-offset:3px;border-radius:12px}
+
+/* üst bar */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:52px;height:52px;flex:none;filter:drop-shadow(0 4px 0 var(--ink))}
+.logo b{font-family:var(--display);font-weight:700;font-size:clamp(34px,7vw,50px);line-height:1;letter-spacing:.01em;
+  -webkit-text-stroke:7px var(--ink);paint-order:stroke fill;display:flex;text-shadow:0 5px 0 var(--ink)}
+.logo b span{display:inline-block}
+.logo b span:nth-child(1){color:#ff6b6b;transform:rotate(-6deg)}
+.logo b span:nth-child(2){color:#ffd23f;transform:rotate(4deg)}
+.logo b span:nth-child(3){color:#8bdc3f;transform:rotate(-3deg)}
+.logo b span:nth-child(4){color:#ffffff;transform:rotate(5deg)}
+.logo b span:nth-child(5){color:#ff9f43;transform:rotate(-5deg)}
+.logo b span:nth-child(6){color:#c3a6ff;transform:rotate(3deg)}
+.logo b span:nth-child(7){color:#5ee6d4;transform:rotate(-4deg)}
+.search{flex:1 1 240px;max-width:380px;position:relative}
+.search input{width:100%;height:52px;border:4px solid var(--ink);border-radius:999px;padding:0 20px 0 54px;font:800 18px var(--body);color:var(--ink);background:#fff;box-shadow:0 5px 0 var(--ink)}
+.search input::placeholder{color:#6d78a8}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:22px;height:22px;pointer-events:none}
+
+/* tanıtım alanı */
+.hero{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;
+  background:var(--card);border:5px solid var(--ink);border-radius:32px;box-shadow:0 10px 0 var(--ink);overflow:hidden}
+.hero .shot{position:relative;min-height:240px;background:var(--sky);border-right:5px solid var(--ink)}
+.hero .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero .info{padding:clamp(20px,3.4vw,36px);display:flex;flex-direction:column;align-items:flex-start;gap:14px;justify-content:center;min-width:0}
+.badge{font:700 15px var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--coral);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:3px 14px;transform:rotate(-2deg)}
+.hero h1{margin:0;font:700 clamp(34px,5.4vw,54px)/1 var(--display);text-wrap:balance}
+.hero p{margin:0;font-size:19px;max-width:34ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{background:var(--sky-pale);border:3px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:15px}
+.play{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:700 clamp(24px,4vw,32px) var(--display);text-transform:uppercase;
+  background:var(--sun);color:var(--ink);border:5px solid var(--ink);border-radius:999px;padding:10px 34px 10px 22px;box-shadow:0 8px 0 var(--ink);
+  transition:transform .12s ease,box-shadow .12s ease}
+.play svg{width:34px;height:34px}
+.play:hover{transform:translateY(-3px);box-shadow:0 11px 0 var(--ink)}
+.play:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
+
+/* kategoriler */
+.sec{margin:38px 0 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.sec h2{margin:0;font:700 clamp(28px,4vw,36px) var(--display);text-shadow:0 3px 0 rgba(255,255,255,.75)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{appearance:none;cursor:pointer;font:700 18px var(--display);color:var(--ink);background:#fff;border:4px solid var(--ink);border-radius:999px;padding:6px 20px;box-shadow:0 4px 0 var(--ink);transition:transform .1s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--violet);color:#fff}
+
+/* kartlar */
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:22px}
+.card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:5px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);overflow:hidden;height:100%;
+  transition:transform .14s ease,box-shadow .14s ease}
+.card .pic{position:relative;aspect-ratio:16/9;background:var(--sky);border-bottom:5px solid var(--ink);overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.card .over{position:absolute;inset:0;display:grid;place-items:center;background:rgba(31,42,90,.38);opacity:0;transition:opacity .15s}
+.card .over span{font:700 24px var(--display);text-transform:uppercase;background:var(--sun);border:4px solid var(--ink);border-radius:999px;padding:4px 22px}
+.card .meta{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}
+.card h3{margin:0;font:700 24px/1.1 var(--display)}
+.card .cat{align-self:flex-start;font-size:14px;color:#fff;border:3px solid var(--ink);border-radius:999px;padding:0 12px;background:var(--teal)}
+.card:hover,.card:focus-visible{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 14px 0 var(--ink)}
+.card:hover .over,.card:focus-visible .over{opacity:1}
+.card:hover .pic img{transform:scale(1.06)}
+.soon{display:flex;flex-direction:column;height:100%;background:rgba(255,255,255,.55);border:5px dashed var(--ink);border-radius:26px;overflow:hidden}
+.soon .pic{aspect-ratio:16/9;display:grid;place-items:center;font:700 64px var(--display);color:#fff;border-bottom:5px dashed var(--ink);text-shadow:0 4px 0 var(--ink)}
+.soon .meta{padding:14px 16px 16px}
+.soon h3{margin:0;font:700 22px/1.1 var(--display)}
+.soon p{margin:4px 0 0;font-size:15px}
+.empty{grid-column:1/-1;text-align:center;font:600 22px var(--display);background:#fff;border:5px solid var(--ink);border-radius:26px;padding:30px 20px;box-shadow:0 8px 0 var(--ink)}
+
+footer{margin-top:50px;text-align:center;font-size:16px}
+footer strong{font-family:var(--display);font-size:20px}
+
+/* oyun penceresi */
+.player{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:rgba(31,42,90,.98);
+  padding:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));gap:10px}
+.pbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pbar h2{margin:0;margin-right:auto;font:700 26px var(--display);color:#fff;text-shadow:0 3px 0 var(--ink)}
+.pbar .hint{color:#cfe7ff;font-size:15px}
+.pbtn{appearance:none;cursor:pointer;text-decoration:none;font:700 18px var(--display);color:var(--ink);background:var(--sun);border:4px solid var(--ink);border-radius:999px;padding:5px 18px;box-shadow:0 4px 0 var(--ink)}
+.pbtn.close{background:var(--coral);color:#fff}
+.pbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.frame{flex:1;min-height:0;border:5px solid var(--ink);border-radius:20px;overflow:hidden;background:#000}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}
+  .hero .shot{border-right:0;border-bottom:5px solid var(--ink);aspect-ratio:16/9;min-height:0}
+  .grid{gap:18px}
+}
+@media (hover:none){.pbar .hint{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./" aria-label="Oyunbaz ana sayfa">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="4" y="14" width="56" height="36" rx="18" fill="#7b5cff" stroke="#1f2a5a" stroke-width="4"/>
+        <rect x="14" y="26" width="16" height="6" rx="2" fill="#fff"/><rect x="19" y="21" width="6" height="16" rx="2" fill="#fff"/>
+        <circle cx="42" cy="36" r="4.5" fill="#ffd23f" stroke="#1f2a5a" stroke-width="2"/><circle cx="51" cy="28" r="4.5" fill="#ff6b6b" stroke="#1f2a5a" stroke-width="2"/>
+      </svg>
+      <b aria-hidden="true"><span>O</span><span>y</span><span>u</span><span>n</span><span>b</span><span>a</span><span>z</span></b>
+    </a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#1f2a5a" stroke-width="3"/><path d="M15 15l6 6" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Oyun ara" autocomplete="off" aria-label="Oyun ara">
+    </label>
+  </header>
+
+  <section class="hero" id="hero" aria-label="Öne çıkan oyun"></section>
+
+  <div class="sec">
+    <h2>Tüm oyunlar</h2>
+    <div class="chips" id="chips" role="group" aria-label="Kategoriler"></div>
+  </div>
+  <ul class="grid" id="grid"></ul>
+
+  <footer>
+    <p><strong>Oyunbaz</strong> · Tüm oyunlar ücretsiz. İndirmek ve üye olmak yok.</p>
+  </footer>
+</div>
+
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="pbar">
+    <h2 id="ptitle">Oyun</h2>
+    <span class="hint">Klavye için oyunun içine bir kez tıkla</span>
+    <button class="pbtn" id="fs" type="button">Tam ekran</button>
+    <a class="pbtn" id="newtab" href="#" target="_blank" rel="noopener">Yeni sekmede aç</a>
+    <button class="pbtn close" id="close" type="button">Kapat</button>
+  </div>
+  <div class="frame"><iframe id="gframe" title="Oyun" allow="fullscreen; autoplay"></iframe></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* Yeni oyun eklemek için bu listeye bir satır ekle.
+   id: adres adı, url: oyun dosyası, thumb: küçük resim (16:9) */
+var GAMES=[
+  {id:'kizil-kanyon',title:'Kızıl Kanyon',cat:'Yarış',url:'kizil-kanyon.html',thumb:'kizil-kanyon.jpg',
+   desc:'Pikap ya da motorla tepeleri aş, yakıt ve altın topla, havada takla at!',tags:['Pikap ve motor','4 harita','Takla bonusu'],isNew:true}
+];
+var CATS=['Hepsi','Yarış','Macera','Bulmaca'];
+var SOON=[{c:'#ff6b6b',t:'Yeni yarış oyunu',d:'Hazırlanıyor'},{c:'#27c4b0',t:'Macera oyunu',d:'Hazırlanıyor'},{c:'#ff9f43',t:'Bulmaca oyunu',d:'Hazırlanıyor'}];
+
+var $=function(id){return document.getElementById(id)};
+var cat='Hepsi', query='';
+
+function el(tag,cls,text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e}
+var PLAY_SVG='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#1f2a5a" stroke-width="3"/><path d="M13 9.5v13l10-6.5z" fill="#1f2a5a"/></svg>';
+
+function renderHero(){
+  var h=$('hero'); h.textContent='';
+  var g=GAMES[0]; if(!g){h.hidden=true;return}
+  var shot=el('div','shot'); var im=el('img'); im.src=g.thumb; im.alt=g.title+' oyunundan bir görüntü'; shot.appendChild(im);
+  var info=el('div','info');
+  if(g.isNew) info.appendChild(el('span','badge','Yeni oyun'));
+  info.appendChild(el('h1',null,g.title));
+  info.appendChild(el('p',null,g.desc));
+  var ul=el('ul','tags'); g.tags.forEach(function(t){ul.appendChild(el('li',null,t))}); info.appendChild(ul);
+  var a=el('a','play'); a.href='#'+g.id; a.innerHTML=PLAY_SVG; a.appendChild(document.createTextNode('Oyna')); info.appendChild(a);
+  h.append(shot,info);
+}
+function renderChips(){
+  var c=$('chips'); c.textContent='';
+  CATS.forEach(function(name){
+    var b=el('button','chip',name); b.type='button'; b.setAttribute('aria-pressed',name===cat?'true':'false');
+    b.addEventListener('click',function(){cat=name; renderChips(); renderGrid()});
+    c.appendChild(b);
+  });
+}
+function renderGrid(){
+  var g=$('grid'); g.textContent='';
+  var q=query.trim().toLocaleLowerCase('tr');
+  var list=GAMES.filter(function(x){
+    return (cat==='Hepsi'||x.cat===cat) && (!q||x.title.toLocaleLowerCase('tr').indexOf(q)>-1);
+  });
+  list.forEach(function(x){
+    var li=el('li'); var a=el('a','card'); a.href='#'+x.id;
+    var pic=el('div','pic'); var im=el('img'); im.src=x.thumb; im.alt=''; im.loading='lazy'; pic.appendChild(im);
+    var ov=el('div','over'); ov.appendChild(el('span',null,'Oyna')); pic.appendChild(ov);
+    var meta=el('div','meta'); meta.appendChild(el('h3',null,x.title)); meta.appendChild(el('span','cat',x.cat));
+    a.append(pic,meta); li.appendChild(a); g.appendChild(li);
+  });
+  if(cat==='Hepsi'&&!q){
+    SOON.forEach(function(s){
+      var li=el('li'); var d=el('div','soon');
+      var pic=el('div','pic','?'); pic.style.background=s.c;
+      var meta=el('div','meta'); meta.appendChild(el('h3',null,s.t)); meta.appendChild(el('p',null,s.d));
+      d.append(pic,meta); li.appendChild(d); g.appendChild(li);
+    });
+  }
+  if(!list.length&&(cat!=='Hepsi'||q)){
+    var li=el('li','empty',q?'Bu isimde oyun bulamadık.':'Bu kategoriye yeni oyunlar geliyor, yakında burada!'); g.appendChild(li);
+  }
+}
+
+/* oyun penceresi: adres #oyun-adi olunca açılır */
+var player=$('player'), frame=$('gframe');
+function route(){
+  var id=decodeURIComponent(location.hash.slice(1));
+  var g=GAMES.filter(function(x){return x.id===id})[0];
+  if(g){
+    if(player.hidden||frame.getAttribute('data-id')!==g.id){
+      $('ptitle').textContent=g.title; $('newtab').href=g.url;
+      frame.setAttribute('data-id',g.id); frame.src=g.url;
+      document.title=g.title+' - Oyunbaz';
+    }
+    player.hidden=false; document.body.style.overflow='hidden';
+    frame.addEventListener('load',function f(){frame.removeEventListener('load',f); try{frame.focus()}catch(_){}});
+  }else{
+    player.hidden=true; frame.removeAttribute('src'); frame.removeAttribute('data-id');
+    document.body.style.overflow=''; document.title='Oyunbaz - Ücretsiz Tarayıcı Oyunları';
+  }
+}
+function closePlayer(){
+  if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+  route();
+}
+$('close').addEventListener('click',closePlayer);
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!player.hidden) closePlayer(); });
+if(!document.fullscreenEnabled) $('fs').hidden=true;
+$('fs').addEventListener('click',function(){
+  var p=frame.requestFullscreen&&frame.requestFullscreen(); if(p&&p.catch) p.catch(function(){});
+});
+window.addEventListener('hashchange',route);
+$('q').addEventListener('input',function(e){query=e.target.value; renderGrid()});
+
+renderHero(); renderChips(); renderGrid(); route();
+})();
+</script>
+</body>
+</html>
